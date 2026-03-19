@@ -25,7 +25,7 @@ sub.on("message", async (_, key) => {
   try {
     if (!key.startsWith("att:active:contact:")) return;
 
-    const [, , contact_id] = key.split(":");
+    const [, , , contact_id] = key.split(":");
 
     await axios.post(process.env.N8N_WEBHOOK_URL, {
       contact_id: contact_id,
